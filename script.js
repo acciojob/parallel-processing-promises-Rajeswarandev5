@@ -15,7 +15,7 @@ function downloadImage(url) {
     const img = new Image();
 
     img.onload = function () {
-      resolve(img);
+      resolve(url);
     };
 
     img.onerror = function () {
@@ -34,9 +34,13 @@ function downloadImages() {
   const promises = images.map(image => downloadImage(image.url));
 
   Promise.all(promises)
-    .then(downloadedImages => {
-      downloadedImages.forEach(img => {
-        output.appendChild(img);
+    .then(downloadedUrls => {
+      downloadedUrls.forEach(url => {
+        const imgElement = document.createElement("img");
+        imgElement.src = url;
+        imgElement.alt = "Downloaded image";
+
+        output.appendChild(imgElement);
       });
 
       loading.style.display = "none";
